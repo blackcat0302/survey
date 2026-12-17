@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐾 命定皮革貓御守占卜 — 10 款手作植鞣皮革手繪貓咪御守</title>
+  <style>
+    /* =====================================================================
+       1. 設計系統與色彩變數（手作植鞣皮革 × 日式文創紙質）
+       ===================================================================== */
+    :root {
+      --bg-paper: #faf4ea;
+      --bg-paper-deep: #f0e4d2;
+      --card-bg: #fffdf9;
+      --ink-dark: #3e2723;
+      --ink-muted: #795548;
+      --accent-brown: #8b5a3c;
+      --accent-brown-dark: #684027;
+      --accent-peach: #d97f59;
+      --stitch-border: rgba(139, 90, 60, 0.36);
+
+      --shadow-soft: 0 12px 30px rgba(62, 39, 35, 0.11);
+      --shadow-card: 0 6px 18px rgba(62, 39, 35, 0.08);
+      --shadow-btn: 0 4px 0 #56321b, 0 8px 16px rgba(62, 39, 35, 0.18);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      color: var(--ink-dark);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(139, 90, 60, 0.07) 1px, transparent 0),
+        radial-gradient(rgba(217, 127, 89, 0.05) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 253, 249, 0.7), rgba(240, 228, 210, 0.55));
+      background-size: 26px 26px, 42px 42px, 100% 100%;
+      background-position: 0 0, 13px 13px, 0 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 48px;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* 頂部彩色編織結繩意象飾條 */
+    .braided-top-strip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        115deg,
+        #e04f9a 0px 8px,
+        #f4d35e 8px 16px,
+        #2b95d6 16px 24px,
+        #f58231 24px 32px,
+        #c9e236 32px 40px,
+        #ffffff 40px 46px
+      );
+      z-index: 60;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 720px;
+      margin: 12px auto 0;
+      position: relative;
+    }
+
+    /* 頂部導覽列 */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 0 2px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--ink-dark);
+      background: var(--card-bg);
+      border: 1.5px dashed var(--stitch-border);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 2px 8px rgba(62, 39, 35, 0.06);
+    }
+
+    .brand-pill:hover {
+      border-color: var(--accent-brown);
+      transform: translateY(-1px);
+    }
+
+    .catalog-top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-brown-dark);
+      background: #fff9f0;
+      border: 1.5px dashed var(--accent-brown);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(62, 39, 35, 0.06);
+    }
+
+    .catalog-top-btn:hover {
+      background: var(--accent-brown);
+      color: #fffdf9;
+    }
+
+    /* =====================================================================
+       2. 主卡片容器（手工縫線虛線壓紋框）
+       ===================================================================== */
+    .screen {
+      display: none;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px 32px;
+      box-shadow: var(--shadow-soft), 0 0 0 6px var(--card-bg);
+      border: 2px dashed var(--stitch-border);
+      position: relative;
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .rivet {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f2d6a2, #9c6939);
+      box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.18);
+      pointer-events: none;
+    }
+    .rivet.tl { top: 13px; left: 13px; }
+    .rivet.tr { top: 13px; right: 13px; }
+    .rivet.bl { bottom: 13px; left: 13px; }
+    .rivet.br { bottom: 13px; right: 13px; }
+
+    /* =====================================================================
+       3. 首頁與搖晃六角御守吊飾
+       ===================================================================== */
+    .hero-wrap {
+      text-align: center;
+      padding: 6px 0 4px;
+    }
+
+    .hero-charm-stage {
+      display: flex;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .swing-charm {
+      transform-origin: top center;
+      animation: gentleSwing 3.4s ease-in-out infinite;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes gentleSwing {
+      0%, 100% { transform: rotate(-4.5deg); }
+      50% { transform: rotate(4.5deg); }
+    }
+
+    .hero-title {
+      font-size: clamp(1.55rem, 5vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      max-width: 490px;
+      margin: 0 auto 20px;
+    }
+
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .feature-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-brown-dark);
+      background: #f7ede0;
+      border: 1px dashed rgba(139, 90, 60, 0.35);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* =====================================================================
+       4. 按鈕系統
+       ===================================================================== */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 340px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1.5px dashed rgba(255, 250, 242, 0.55);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #9c663f, var(--accent-brown-dark));
+      color: #fffdf9;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(145deg, #aa7249, #7a4b2a);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #f6ece0;
+      color: var(--ink-dark);
+      border: 1.5px dashed var(--stitch-border);
+      box-shadow: 0 3px 0 rgba(139, 90, 60, 0.16);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #efe1ce;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1.5px dashed var(--stitch-border);
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-paper-deep);
+      color: var(--ink-dark);
+    }
+
+    .btn-ghost:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* =====================================================================
+       5. 測驗頁與進度條
+       ===================================================================== */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--bg-paper-deep);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: inset 0 1px 3px rgba(62, 39, 35, 0.16);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: var(--radius-pill);
+      background: repeating-linear-gradient(
+        115deg,
+        var(--accent-brown) 0px 10px,
+        var(--accent-peach) 10px 20px
+      );
+      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-title {
+      font-size: clamp(1.14rem, 3.8vw, 1.38rem);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 18px;
+      color: var(--ink-dark);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+
+    .options-grid.bead-grid {
+      grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+      gap: 12px;
+    }
+
+    .option-card {
+      background: #fcf8f2;
+      border: 2px solid #e8d9c5;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition);
+      box-shadow: 0 3px 0 rgba(139, 90, 60, 0.08);
+    }
+
+    .option-card:hover {
+      border-color: var(--accent-brown);
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(139, 90, 60, 0.14);
+    }
+
+    .option-card.selected {
+      border-color: var(--accent-peach);
+      background: #fff3ec;
+      box-shadow: 0 0 0 2px rgba(217, 127, 89, 0.28);
+    }
+
+    .option-card.bead-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 18px 10px 14px;
+      gap: 10px;
+    }
+
+    .opt-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-paper-deep);
+      border: 1px dashed var(--stitch-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.32rem;
+      flex-shrink: 0;
+    }
+
+    .bead-swatch-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bead-dot-lg {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.24), inset 0 3px 5px rgba(255, 255, 255, 0.55), 0 3px 8px rgba(0, 0, 0, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .opt-title {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .opt-sub {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* =====================================================================
+       6. 抽籤儀式動畫（1.5 秒）
+       ===================================================================== */
+    .loading-stage {
+      text-align: center;
+      padding: 46px 16px;
+    }
+
+    .shaking-cylinder {
+      display: inline-block;
+      animation: shakeOmamori 0.45s ease-in-out infinite;
+      margin-bottom: 18px;
+    }
+
+    @keyframes shakeOmamori {
+      0%, 100% { transform: rotate(-9deg) scale(1); }
+      25% { transform: rotate(9deg) scale(1.04); }
+      50% { transform: rotate(-6deg) scale(1.02); }
+      75% { transform: rotate(6deg) scale(1.05); }
+    }
+
+    .loading-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      letter-spacing: 0.05em;
+    }
+
+    .loading-sub {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       7. 結果揭曉頁與 Google 試算表留存表單
+       ===================================================================== */
+    .omamori-photo-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px dashed var(--stitch-border);
+      box-shadow: var(--shadow-card);
+      background: #f4e8d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .omamori-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .result-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .match-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-peach);
+      color: #fffdf9;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 5px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px dashed rgba(255, 255, 255, 0.72);
+      margin-bottom: 8px;
+      box-shadow: 0 3px 10px rgba(217, 127, 89, 0.3);
+    }
+
+    .result-card {
+      background: linear-gradient(165deg, #fffdf9 0%, #f8eee0 100%);
+      border: 2px dashed var(--stitch-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .bead-label-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffff;
+      border: 1px solid rgba(139, 90, 60, 0.22);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin: 10px 0 8px;
+    }
+
+    .bead-dot-sm {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .result-name {
+      font-size: 1.44rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(139, 90, 60, 0.1);
+      color: var(--accent-brown-dark);
+      border: 1px solid rgba(139, 90, 60, 0.2);
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.82);
+      border-left: 4px solid var(--accent-brown);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.91rem;
+      margin-bottom: 10px;
+    }
+
+    .info-box.reason-box {
+      border-left-color: var(--accent-peach);
+      background: #fff6ee;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .sub-rec-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .sub-rec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .mini-rec-card {
+      background: #fcf8f2;
+      border: 1.5px dashed var(--stitch-border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mini-rec-card:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      border-color: var(--accent-brown);
+    }
+
+    .mini-rec-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--ink-dark);
+    }
+
+    .mini-rec-score {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-peach);
+      margin-top: 2px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Google 試算表留存/預約表單 */
+    .save-form-card {
+      background: #fff9f0;
+      border: 2px dashed var(--accent-brown);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-card);
+      text-align: left;
+    }
+
+    .save-form-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-form-desc {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .auto-summary-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      background: #f5ebdc;
+      border: 1px dashed var(--stitch-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-brown-dark);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--ink-dark);
+      background: #ffffff;
+      border: 1.5px solid #d9c5af;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--accent-brown);
+      box-shadow: 0 0 0 3px rgba(139, 90, 60, 0.14);
+    }
+
+    .form-status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      min-height: 22px;
+      border-radius: 8px;
+      padding: 0;
+    }
+
+    .form-status.loading { color: var(--accent-brown); }
+    .form-status.success { color: #2e6f40; background: #edf7f0; padding: 8px 12px; border: 1px solid #b7e1c2; }
+    .form-status.error { color: #b42318; background: #fef3f2; padding: 8px 12px; border: 1px solid #fecdca; }
+
+    /* =====================================================================
+       8. Modal 彈窗（全系列圖鑑與商品詳情）
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 39, 35, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border: 2px dashed var(--stitch-border);
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px 20px;
+      position: relative;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+      text-align: center;
+    }
+
+    .modal-box.detail-box {
+      max-width: 440px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--stitch-border);
+      background: var(--bg-paper);
+      color: var(--ink-dark);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid #e2d1ba;
+      background: #f7efe3;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      background: #efe2ce;
+      color: var(--ink-dark);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-brown);
+      color: #fffdf9;
+      border-color: var(--accent-brown);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+    }
+
+    .catalog-item {
+      background: #fcf8f2;
+      border: 1.5px dashed var(--stitch-border);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .catalog-item:hover {
+      background: #ffffff;
+      transform: translateY(-3px);
+      border-color: var(--accent-brown);
+      box-shadow: var(--shadow-card);
+    }
+
+    .catalog-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--ink-dark);
+      line-height: 1.35;
+    }
+
+    .catalog-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--ink-dark);
+      color: #fffdf9;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 500px) {
+      .screen { padding: 22px 15px 26px; }
+      .action-grid, .sub-rec-grid { grid-template-columns: 1fr; }
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部彩色編織結繩意象飾條 -->
+  <div class="braided-top-strip" aria-hidden="true"></div>
+
+  <div class="app-container">
+    <!-- 頂部導覽列：品牌與全系列圖鑑彈窗按鈕 -->
+    <header class="top-header">
+      <button type="button" class="brand-pill" onclick="showScreen('screen-home')">
+        🐾 命定皮革貓御守
+      </button>
+      <button type="button" class="catalog-top-btn" onclick="openCatalogModal()">
+        📖 全系列圖鑑 (10)
+      </button>
+    </header>
+
+    <!-- =================================================================
+         畫面 1：首頁
+         ================================================================= -->
+    <section id="screen-home" class="screen active">
+      <span class="rivet tl"></span><span class="rivet tr"></span>
+      <span class="rivet bl"></span><span class="rivet br"></span>
+
+      <div class="hero-wrap">
+        <div class="hero-charm-stage" aria-hidden="true">
+          <div class="swing-charm" id="hero-svg-charm"></div>
+        </div>
+
+        <h1 class="hero-title">命定皮革貓御守占卜</h1>
+        <p class="hero-subtitle">
+          每款皆為<strong>原色植鞣皮革手繪</strong>，搭配手工<strong>彩色編織結繩</strong>與<strong>專屬色珠</strong>。回答 4 個直覺小問題，從 10 款真實手作貓咪御守中找出最契合你的守護夥伴！
+        </p>
+
+        <div class="feature-chips">
+          <span class="feature-chip">✦ 10 款真實手作款</span>
+          <span class="feature-chip">✦ 原色植鞣革手繪</span>
+          <span class="feature-chip">✦ 專屬木珠編織繩</span>
+        </div>
+
+        <div class="btn-stack">
+          <button type="button" class="btn btn-primary" onclick="startQuiz()">
+            ✨ 開始占卜
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="openCatalogModal()">
+            📖 瀏覽全系列 10 款圖鑑
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 2：4 題漸進式互動測驗
+         ================================================================= -->
+    <section id="screen-quiz" class="screen">
+      <span class="rivet tl"></span><span class="rivet tr"></span>
+      <span class="rivet bl"></span><span class="rivet br"></span>
+
+      <div class="quiz-meta">
+        <span id="quiz-step-text">第 1 / 4 題</span>
+        <span id="quiz-percent-text">25%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <h2 id="question-title" class="question-title">題目載入中⋯</h2>
+      <div id="options-container" class="options-grid"></div>
+
+      <div class="quiz-footer">
+        <button type="button" id="btn-prev" class="btn-ghost" onclick="prevQuestion()">
+          ← 返回上一題
+        </button>
+        <button type="button" class="btn-ghost" onclick="showScreen('screen-home')">
+          回首頁
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 3：抽籤儀式動畫（1.5 秒）
+         ================================================================= -->
+    <section id="screen-loading" class="screen">
+      <span class="rivet tl"></span><span class="rivet tr"></span>
+      <span class="rivet bl"></span><span class="rivet br"></span>
+
+      <div class="loading-stage">
+        <div class="shaking-cylinder" id="loading-svg-charm" aria-hidden="true"></div>
+        <p class="loading-title">正在為你感應命定貓咪御守...</p>
+        <p class="loading-sub">彩色編織繩與木珠正在共振你的專屬祝福 ✨</p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         畫面 4：結果揭曉頁 + Google 試算表留存/預約表單
+         ================================================================= -->
+    <section id="screen-result" class="screen">
+      <span class="rivet tl"></span><span class="rivet tr"></span>
+      <span class="rivet bl"></span><span class="rivet br"></span>
+
+      <div class="result-head">
+        <div id="result-match-pill" class="match-pill">✨ 命定契合度 96%</div>
+        <h2 style="font-size: 1.04rem; color: var(--ink-muted); font-weight: 700;">
+          最適合你的手作植鞣皮革貓御守是⋯
+        </h2>
+      </div>
+
+      <div id="result-main-card" class="result-card"></div>
+
+      <div class="sub-rec-title">✦ 其他也很適合你的 2 款貓咪御守</div>
+      <div id="sub-rec-grid" class="sub-rec-grid"></div>
+
+      <div class="action-grid">
+        <button type="button" class="btn btn-primary" onclick="copyResult()">
+          📋 複製分享結果
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="startQuiz()">
+          🔄 再測一次
+        </button>
+      </div>
+
+      <!-- Google 試算表留存 / 預約表單 -->
+      <div class="save-form-card">
+        <h3 class="save-form-title">📝 儲存我的命定御守結果／預約詢問</h3>
+        <p class="save-form-desc">填寫以下資訊，系統會自動帶入你的占卜結果並記錄至店家 Google 試算表。</p>
+
+        <div id="auto-summary-pill" class="auto-summary-pill">
+          🐾 準備帶入占卜結果⋯
+        </div>
+
+        <form id="omamori-form">
+          <div class="form-group">
+            <label class="form-label" for="user-name">姓名／暱稱 *</label>
+            <input type="text" id="user-name" class="form-input" placeholder="例如：小橘貓" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="user-contact">聯絡方式（LINE ID / Email / 電話）*</label>
+            <input type="text" id="user-contact" class="form-input" placeholder="例如：LINE ID 或 Email" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="user-note">備註／客製需求（選填）</label>
+            <textarea id="user-note" class="form-textarea" rows="2" placeholder="想說的話、送禮對象或客製需求⋯"></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary">
+            送出並記錄到店家表單
+          </button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- 全系列 10 款圖鑑彈窗 -->
+  <div id="catalog-modal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'catalog-modal')">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal('catalog-modal')" aria-label="關閉">×</button>
+      <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--ink-dark);">📖 全系列 10 款皮革貓御守圖鑑</h2>
+      <p style="font-size: 0.84rem; color: var(--ink-muted); margin-top: 4px;">
+        點擊任一款式可查看專屬木珠、寓意解析、幸運關鍵字與適合人群
+      </p>
+
+      <div class="filter-row" id="filter-row">
+        <button type="button" class="filter-btn active" onclick="filterCatalog('全部', this)">全部 (10)</button>
+        <button type="button" class="filter-btn" onclick="filterCatalog('虎斑/橘白', this)">虎斑/橘白</button>
+        <button type="button" class="filter-btn" onclick="filterCatalog('賓士貓', this)">賓士貓</button>
+        <button type="button" class="filter-btn" onclick="filterCatalog('三花/黑貓', this)">三花/黑貓</button>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- 單款商品詳情彈窗 -->
+  <div id="detail-modal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'detail-modal')">
+    <div class="modal-box detail-box">
+      <button type="button" class="modal-close" onclick="closeModal('detail-modal')" aria-label="關閉">×</button>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast">已複製我的占卜結果！</div>
+
+  <script>
+    /* =====================================================================
+       ★ 串接網址：Google Apps Script (GAS) Web App 部署網址
+       ===================================================================== */
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzMye2Qc-ENzvdaheh6jJLlQFgbkUnTbR1a8-tvU4dVSU3bVMmjyP9W26pJg7UWuPHe/exec';
+
+    /* =====================================================================
+       ★ 核心商品資料區：OMAMORI_DATA（10 款真實手作植鞣皮革手繪貓咪御守）
+       將 imageUrl 填入實拍照片網址即可自動顯示照片；留空則顯示客製化 SVG 插畫。
+       ===================================================================== */
+    const OMAMORI_DATA = [
+      {
+        id: 'tabby-peek',
+        name: '原木珠｜暗中觀察・藍眼虎斑',
+        beadColorName: '原木珠',
+        beadHex: '#d4a77b',
+        category: '虎斑/橘白',
+        blessing: '平安守護',
+        keywords: ['紙箱探頭', '粉鼻藍眼', '默默守護'],
+        suitableFor: '喜歡低調陪伴、重視日常平安順遂與細節質感的你',
+        desc: '從原色植鞣皮革縫隙中偷偷探出頭的藍眼虎斑，粉嫩小鼻彷彿在默默觀察並守護你的每一天。',
+        imageUrl: ''
+      },
+      {
+        id: 'tabby-paw',
+        name: '粉珠｜舉手呼喚・三毛虎斑',
+        beadColorName: '粉珠',
+        beadHex: '#f3b5c4',
+        category: '虎斑/橘白',
+        blessing: '招財好運',
+        keywords: ['舉起肉球', '招福招財', '元氣可愛'],
+        suitableFor: '正在衝刺目標、希望招來好運氣與好機會的你',
+        desc: '高高舉起可愛的粉色小肉球向你呼喚打招呼，幫你把好運、財氣與幸福統統招進門。',
+        imageUrl: ''
+      },
+      {
+        id: 'orange-eye',
+        name: '黃珠｜溫柔凝視・橘白大眼',
+        beadColorName: '黃珠',
+        beadHex: '#f4d35e',
+        category: '虎斑/橘白',
+        blessing: '人緣與貴人',
+        keywords: ['半臉特寫', '粉紅小鼻', '溫暖陪伴'],
+        suitableFor: '渴望溫暖人緣、喜歡治癒系橘白貓與陽光氣息的你',
+        desc: '柔和的橘白毛色搭配澄澈大眼與粉紅小鼻，象徵溫暖的人緣與隨時陪伴在側的貴人運。',
+        imageUrl: ''
+      },
+      {
+        id: 'calico-tilt',
+        name: '桃紅珠｜好奇歪頭・白底三花',
+        beadColorName: '桃紅珠',
+        beadHex: '#e04f9a',
+        category: '三花/黑貓',
+        blessing: '療癒好心情',
+        keywords: ['水藍大眼', '歪頭賣萌', '溫柔傾聽'],
+        suitableFor: '容易想太多、需要一雙溫柔大眼療癒心情的你',
+        desc: '歪著頭露出水藍大眼賣萌，像在認真傾聽你的心事，隨時為你注入滿滿好心情與活力。',
+        imageUrl: ''
+      },
+      {
+        id: 'tabby-wink',
+        name: '深棕珠｜Wink吐舌・調皮虎斑',
+        beadColorName: '深棕珠',
+        beadHex: '#6f452d',
+        category: '虎斑/橘白',
+        blessing: '療癒好心情',
+        keywords: ['眨眼Wink', '小紅舌頭', '幽默反差'],
+        suitableFor: '幽默愛笑、喜歡帶點小反差萌與復古木質調的你',
+        desc: '俏皮眨起單眼、吐出小紅舌頭的古靈精怪虎斑，提醒你在忙碌生活中也要保持輕鬆微笑。',
+        imageUrl: ''
+      },
+      {
+        id: 'tabby-front',
+        name: '亮粉珠｜無辜萌臉・正臉虎斑',
+        beadColorName: '亮粉珠',
+        beadHex: '#ff2e93',
+        category: '虎斑/橘白',
+        blessing: '平安守護',
+        keywords: ['藍灰大眼', '呆萌正臉', '純真療癒'],
+        suitableFor: '喜歡純真直球可愛、渴望心安踏實與正能量的你',
+        desc: '圓滾滾的藍灰大眼直直望著你，純真無邪的呆萌正面模樣帶來最踏實的平安與療癒感。',
+        imageUrl: ''
+      },
+      {
+        id: 'tuxedo-tilt',
+        name: '橘珠｜探頭偷看・黑白賓士',
+        beadColorName: '橘珠',
+        beadHex: '#f58231',
+        category: '賓士貓',
+        blessing: '突破與勇氣',
+        keywords: ['斜眼探頭', '橘色大眼', '好奇探索'],
+        suitableFor: '古靈精怪、喜歡探索新事物並準備迎接新挑戰的你',
+        desc: '帶著一點小調皮的斜眼探頭視角，搭配橘色大眼，象徵保持好奇心、勇敢迎向新突破。',
+        imageUrl: ''
+      },
+      {
+        id: 'tuxedo-side',
+        name: '淺木珠｜呆萌凝視・黑白賓士',
+        beadColorName: '淺木珠',
+        beadHex: '#e2d4a8',
+        category: '賓士貓',
+        blessing: '人緣與貴人',
+        keywords: ['側躺圓臉', '粉紅鼻頭', '親切魅力'],
+        suitableFor: '隨和親切、重視團隊氛圍與好緣分的你',
+        desc: '圓潤討喜的側躺黑白臉龐配上愛心般的粉紅鼻頭，散發親切魅力，讓你走到哪都受歡迎。',
+        imageUrl: ''
+      },
+      {
+        id: 'tuxedo-front',
+        name: '黃綠珠｜端正凝視・領結賓士',
+        beadColorName: '黃綠珠',
+        beadHex: '#c9e236',
+        category: '賓士貓',
+        blessing: '招財好運',
+        keywords: ['正面坐好', '雪白胸毛', '紳士氣質'],
+        suitableFor: '做事穩健踏實、期許事業與正財運蒸蒸日上的你',
+        desc: '端端正正坐好、露出雪白胸毛的紳士領結賓士貓，象徵穩健踏實、正財與好運齊聚。',
+        imageUrl: ''
+      },
+      {
+        id: 'black-peek',
+        name: '珊瑚珠｜神秘窺視・黑貓尾巴',
+        beadColorName: '珊瑚珠',
+        beadHex: '#e8997e',
+        category: '三花/黑貓',
+        blessing: '突破與勇氣',
+        keywords: ['黑貓探頭', '尾巴高舉', '自信辟邪'],
+        suitableFor: '外冷內熱、喜歡獨特個性美與神秘優雅氣質的你',
+        desc: '神秘優雅的黑貓只露出靈動雙眼與高高舉起的尾巴，具有辟邪擋煞、賦予自信勇氣的寓意。',
+        imageUrl: ''
+      }
+    ];
+
+    /* 4 題漸進式測驗 */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'blessing',
+        title: '你現在最需要貓咪帶給你的祝福能量是？',
+        type: 'list',
+        options: [
+          { icon: '🛡️', text: '平安守護', sub: '日常順遂、心安踏實', value: '平安守護' },
+          { icon: '💰', text: '招財好運', sub: '財氣飽滿、好機會上門', value: '招財好運' },
+          { icon: '🍵', text: '療癒好心情', sub: '舒壓放鬆、保持笑容', value: '療癒好心情' },
+          { icon: '🌸', text: '人緣與貴人', sub: '魅力加分、好緣分相伴', value: '人緣與貴人' },
+          { icon: '🔥', text: '突破與勇氣', sub: '勇敢探索、迎向新挑戰', value: '突破與勇氣' }
+        ]
+      },
+      {
+        id: 'pose',
+        title: '你最被哪一種貓咪眼神與動作融化？',
+        type: 'list',
+        options: [
+          { icon: '👀', text: '從角落偷偷觀察', sub: '紙箱縫隙探頭 / 神秘窺視', value: 'peek' },
+          { icon: '🐾', text: '舉手招福 / 露肉球', sub: '粉嫩肉球向你打招呼', value: 'paw' },
+          { icon: '🥺', text: '呆萌無辜正臉', sub: '圓滾滾大眼直直望著你', value: 'front' },
+          { icon: '😜', text: '調皮眨眼吐舌', sub: '古靈精怪的 Wink 小表情', value: 'wink' },
+          { icon: '🤔', text: '好奇歪頭探頭', sub: '側躺歪頭、認真傾聽模樣', value: 'tilt' }
+        ]
+      },
+      {
+        id: 'coat',
+        title: '你偏好的皮革手繪貓咪花色？',
+        type: 'list',
+        options: [
+          { icon: '🧡', text: '溫暖虎斑 / 橘白', sub: '經典橘虎斑與溫柔橘白毛色', value: '虎斑/橘白' },
+          { icon: '🖤', text: '個性黑白賓士', sub: '帥氣又帶點呆萌的黑白配', value: '賓士貓' },
+          { icon: '🐈‍⬛', text: '神秘氣質黑貓', sub: '優雅靈動、辟邪擋煞黑貓', value: '黑貓' },
+          { icon: '🤍', text: '溫柔三花 / 白底', sub: '清透白底搭配柔和三花毛色', value: '三花' }
+        ]
+      },
+      {
+        id: 'bead',
+        title: '憑直覺挑選一顆最吸引你的『御守木珠色票』！',
+        type: 'bead',
+        options: [
+          { colors: ['#d4a77b', '#e2d4a8'], text: '原木 / 淺木色', sub: '溫潤自然感', value: 'wood' },
+          { colors: ['#f3b5c4', '#e04f9a', '#ff2e93'], text: '粉紅 / 桃紅 / 亮粉', sub: '甜美亮眼感', value: 'pink' },
+          { colors: ['#f4d35e', '#c9e236'], text: '黃色 / 黃綠色', sub: '元氣開朗感', value: 'yellow' },
+          { colors: ['#f58231', '#e8997e'], text: '橘色 / 珊瑚色', sub: '活力溫暖感', value: 'orange' },
+          { colors: ['#6f452d'], text: '深棕色', sub: '沉穩復古感', value: 'brown' }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    let answers = {};
+    let latestTopResult = null;
+    window.currentResult = null;
+
+    /* =====================================================================
+       客製化 SVG：六角植鞣皮革御守 + 彩色編織結繩 + 專屬色珠 + 手繪貓咪
+       ===================================================================== */
+    function buildOmamoriSVG(item, width = 148, height = 212) {
+      const uid = item.id + '-' + Math.random().toString(36).slice(2, 6);
+      const art = getCatArtworkSVG(item.id);
+      return `
+        <svg viewBox="0 0 140 205" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.name}">
+          <defs>
+            <linearGradient id="leather-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#dfb287" />
+              <stop offset="55%" stop-color="#c89262" />
+              <stop offset="100%" stop-color="#a87043" />
+            </linearGradient>
+            <pattern id="braid-${uid}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+              <rect width="12" height="12" fill="#ffffff"/>
+              <rect x="0" y="0" width="3" height="12" fill="#e04f9a"/>
+              <rect x="3" y="0" width="3" height="12" fill="#f4d35e"/>
+              <rect x="6" y="0" width="3" height="12" fill="#2b95d6"/>
+              <rect x="9" y="0" width="3" height="12" fill="#f58231"/>
+            </pattern>
+            <clipPath id="hex-clip-${uid}">
+              <polygon points="44,64 96,64 128,100 112,190 28,190 12,100" />
+            </clipPath>
+            <filter id="drop-${uid}" x="-15%" y="-10%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#3e2723" flood-opacity="0.22"/>
+            </filter>
+          </defs>
+
+          <rect x="64" y="2" width="12" height="72" rx="6" fill="url(#braid-${uid})" stroke="#8b5a3c" stroke-width="0.6"/>
+          <circle cx="70" cy="51" r="11.5" fill="${item.beadHex}" stroke="rgba(62,39,35,0.28)" stroke-width="1"/>
+          <ellipse cx="66.5" cy="47.5" rx="4" ry="2.6" fill="rgba(255,255,255,0.52)" transform="rotate(-25 66.5 47.5)"/>
+
+          <g filter="url(#drop-${uid})">
+            <polygon points="44,64 96,64 128,100 112,190 28,190 12,100" fill="url(#leather-${uid})" stroke="#8b5a3c" stroke-width="1.6"/>
+          </g>
+
+          <circle cx="70" cy="76" r="4.2" fill="#3e2723" opacity="0.72"/>
+
+          <g clip-path="url(#hex-clip-${uid})">
+            ${art}
+          </g>
+
+          <polygon points="46,68 94,68 123,101 108,186 32,186 17,101" fill="none" stroke="rgba(255,248,236,0.4)" stroke-width="1" stroke-dasharray="3,2"/>
+        </svg>
+      `;
+    }
+
+    function getCatArtworkSVG(id) {
+      switch (id) {
+        case 'tabby-peek':
+          return `
+            <path d="M8,136 Q68,94 132,110 L132,148 Q70,152 8,166 Z" fill="#8c6239"/>
+            <path d="M8,136 Q68,94 132,110" fill="none" stroke="#3e2723" stroke-width="2.5"/>
+            <path d="M40,122 L46,110 M52,116 L54,104 M66,113 L68,102" stroke="#3e2723" stroke-width="2"/>
+            <ellipse cx="47" cy="128" rx="9" ry="7" fill="#5bc0eb" stroke="#2d1e17" stroke-width="1.5"/>
+            <circle cx="47" cy="128" r="3.8" fill="#1e1410"/><circle cx="45" cy="126" r="1.5" fill="#fff"/>
+            <ellipse cx="90" cy="122" rx="10" ry="8" fill="#5bc0eb" stroke="#2d1e17" stroke-width="1.5"/>
+            <circle cx="90" cy="122" r="4.2" fill="#1e1410"/><circle cx="88" cy="120" r="1.6" fill="#fff"/>
+            <path d="M63,136 L75,134 L69,142 Z" fill="#e68fa3" stroke="#2d1e17" stroke-width="1"/>
+          `;
+        case 'tabby-paw':
+          return `
+            <ellipse cx="70" cy="144" rx="46" ry="44" fill="#b57547"/>
+            <ellipse cx="70" cy="158" rx="34" ry="30" fill="#f8f2ec"/>
+            <path d="M42,108 L48,124 M58,102 L60,118 M78,102 L76,118 M96,108 L90,124" stroke="#4e2e18" stroke-width="2.5"/>
+            <ellipse cx="52" cy="134" rx="8.5" ry="6.5" fill="#c9a86a" stroke="#2d1e17" stroke-width="1.4"/>
+            <circle cx="52" cy="134" r="3.5" fill="#1e1410"/><circle cx="50" cy="132" r="1.4" fill="#fff"/>
+            <ellipse cx="88" cy="134" rx="8.5" ry="6.5" fill="#c9a86a" stroke="#2d1e17" stroke-width="1.4"/>
+            <circle cx="88" cy="134" r="3.5" fill="#1e1410"/><circle cx="86" cy="132" r="1.4" fill="#fff"/>
+            <path d="M65,148 L75,148 L70,154 Z" fill="#e68fa3"/>
+            <path d="M60,160 Q70,164 80,160" fill="none" stroke="#4e2e18" stroke-width="2"/>
+            <ellipse cx="42" cy="168" rx="15" ry="19" fill="#fffdf9" stroke="#c8a287" stroke-width="1.5"/>
+            <ellipse cx="42" cy="171" rx="6.5" ry="5" fill="#e6988a"/>
+            <circle cx="34" cy="161" r="3" fill="#e6988a"/><circle cx="42" cy="157" r="3" fill="#e6988a"/><circle cx="50" cy="161" r="3" fill="#e6988a"/>
+          `;
+        case 'orange-eye':
+          return `
+            <path d="M12,92 L128,92 L116,192 L24,192 Z" fill="#e7a561"/>
+            <path d="M12,102 Q58,108 66,192 L22,192 Z" fill="#fffbf5"/>
+            <ellipse cx="82" cy="126" rx="16" ry="14" fill="#d48c38" stroke="#2d1e17" stroke-width="2"/>
+            <ellipse cx="82" cy="126" rx="7.5" ry="11" fill="#2b1c14"/>
+            <circle cx="77" cy="120" r="3.5" fill="#fff"/>
+            <path d="M36,158 L54,158 L46,174 Z" fill="#f07396" stroke="#8c4355" stroke-width="1.2"/>
+            <path d="M46,174 Q58,180 68,172" fill="none" stroke="#4a2f1f" stroke-width="2"/>
+          `;
+        case 'calico-tilt':
+          return `
+            <g transform="rotate(-14 70 140)">
+              <polygon points="34,116 40,86 64,110" fill="#8c6239"/>
+              <polygon points="104,118 112,92 84,114" fill="#a67549"/>
+              <ellipse cx="70" cy="144" rx="44" ry="40" fill="#fffbf5"/>
+              <path d="M28,128 Q48,102 68,118 Q50,136 28,144 Z" fill="#7d5636"/>
+              <ellipse cx="52" cy="134" rx="9" ry="7.5" fill="#6ec1e4" stroke="#2d1e17" stroke-width="1.5"/>
+              <circle cx="52" cy="134" r="4" fill="#1e1410"/><circle cx="50" cy="132" r="1.6" fill="#fff"/>
+              <ellipse cx="88" cy="136" rx="9" ry="7.5" fill="#6ec1e4" stroke="#2d1e17" stroke-width="1.5"/>
+              <circle cx="88" cy="136" r="4" fill="#1e1410"/><circle cx="86" cy="134" r="1.6" fill="#fff"/>
+              <path d="M64,150 L76,150 L70,157 Z" fill="#e67fa1"/>
+              <path d="M56,162 Q70,170 84,162" fill="none" stroke="#3e2723" stroke-width="2"/>
+            </g>
+          `;
+        case 'tabby-wink':
+          return `
+            <ellipse cx="70" cy="142" rx="45" ry="42" fill="#b67b4b"/>
+            <ellipse cx="70" cy="156" rx="28" ry="22" fill="#f8f1e7"/>
+            <path d="M44,106 L50,122 M60,100 L62,116 M78,100 L76,116 M94,106 L88,122" stroke="#3e2723" stroke-width="2.5"/>
+            <ellipse cx="50" cy="134" rx="9.5" ry="7.5" fill="#a0b0a0" stroke="#2d1e17" stroke-width="1.5"/>
+            <circle cx="50" cy="134" r="4.2" fill="#1e1410"/><circle cx="48" cy="132" r="1.6" fill="#fff"/>
+            <path d="M78,136 Q88,128 98,136" fill="none" stroke="#2d1e17" stroke-width="3" stroke-linecap="round"/>
+            <rect x="64" y="148" width="12" height="14" rx="6" fill="#e85a71"/>
+            <path d="M58,158 Q70,166 82,158" fill="none" stroke="#3e2723" stroke-width="2"/>
+          `;
+        case 'tabby-front':
+          return `
+            <ellipse cx="70" cy="142" rx="46" ry="43" fill="#b57543"/>
+            <ellipse cx="70" cy="156" rx="30" ry="24" fill="#faf4ec"/>
+            <path d="M56,102 L58,118 M70,99 L70,116 M84,102 L82,118" stroke="#4d2e18" stroke-width="2.5"/>
+            <circle cx="52" cy="132" r="9" fill="#6f8c91" stroke="#2d1e17" stroke-width="1.5"/>
+            <circle cx="52" cy="132" r="4.6" fill="#1e1410"/><circle cx="49" cy="129" r="1.9" fill="#fff"/>
+            <circle cx="88" cy="132" r="9" fill="#6f8c91" stroke="#2d1e17" stroke-width="1.5"/>
+            <circle cx="88" cy="132" r="4.6" fill="#1e1410"/><circle cx="85" cy="129" r="1.9" fill="#fff"/>
+            <path d="M65,146 L75,146 L70,152 Z" fill="#e67a9a"/>
+            <path d="M70,152 L70,160 M63,163 Q70,158 77,163" fill="none" stroke="#3e2723" stroke-width="2"/>
+          `;
+        case 'tuxedo-tilt':
+          return `
+            <g transform="rotate(-12 72 146)">
+              <polygon points="34,124 38,88 64,114" fill="#2d2c2a"/>
+              <polygon points="88,112 104,84 108,120" fill="#2d2c2a"/>
+              <ellipse cx="70" cy="150" rx="40" ry="38" fill="#2d2c2a"/>
+              <path d="M58,114 Q70,136 86,122 Q98,158 70,188 Q42,158 58,114 Z" fill="#fffdf9"/>
+              <circle cx="54" cy="136" r="7.5" fill="#f58231"/><circle cx="54" cy="136" r="4" fill="#1a1614"/><circle cx="52" cy="134" r="1.5" fill="#fff"/>
+              <circle cx="88" cy="132" r="7.5" fill="#f58231"/><circle cx="88" cy="132" r="4" fill="#1a1614"/><circle cx="86" cy="130" r="1.5" fill="#fff"/>
+              <path d="M64,148 L78,148 L71,158 Z" fill="#df6e7d"/>
+            </g>
+          `;
+        case 'tuxedo-side':
+          return `
+            <g transform="rotate(14 70 144)">
+              <polygon points="30,118 32,90 58,108" fill="#2f3234"/>
+              <polygon points="90,104 114,88 112,120" fill="#2f3234"/>
+              <ellipse cx="70" cy="148" rx="44" ry="42" fill="#2f3234"/>
+              <ellipse cx="70" cy="164" rx="34" ry="26" fill="#fffdf9"/>
+              <path d="M60,126 L70,154 L80,126 Z" fill="#fffdf9"/>
+              <circle cx="52" cy="132" r="7" fill="#d1984e"/><circle cx="52" cy="132" r="3.6" fill="#181615"/><circle cx="50" cy="130" r="1.3" fill="#fff"/>
+              <circle cx="88" cy="132" r="7" fill="#d1984e"/><circle cx="88" cy="132" r="3.6" fill="#181615"/><circle cx="86" cy="130" r="1.3" fill="#fff"/>
+              <path d="M64,148 L76,148 L70,155 Z" fill="#e65a7d"/>
+            </g>
+          `;
+        case 'tuxedo-front':
+          return `
+            <polygon points="34,118 36,92 60,110" fill="#2c3033"/>
+            <polygon points="106,118 104,92 80,110" fill="#2c3033"/>
+            <ellipse cx="70" cy="132" rx="34" ry="28" fill="#2c3033"/>
+            <ellipse cx="70" cy="176" rx="38" ry="28" fill="#2c3033"/>
+            <ellipse cx="70" cy="172" rx="26" ry="24" fill="#fffdf9"/>
+            <path d="M62,126 L78,126 L84,152 L56,152 Z" fill="#fffdf9"/>
+            <circle cx="56" cy="128" r="6.8" fill="#7ea3b0"/><circle cx="56" cy="128" r="3.6" fill="#141414"/><circle cx="54" cy="126" r="1.4" fill="#fff"/>
+            <circle cx="84" cy="128" r="6.8" fill="#7ea3b0"/><circle cx="84" cy="128" r="3.6" fill="#141414"/><circle cx="82" cy="126" r="1.4" fill="#fff"/>
+            <path d="M64,140 L76,140 L70,146 Z" fill="#df5c7d"/>
+          `;
+        case 'black-peek':
+        default:
+          return `
+            <path d="M26,110 Q66,86 106,96 L94,126 Q56,138 30,136 Z" fill="#2b2c2e"/>
+            <polygon points="38,108 32,90 54,100" fill="#2b2c2e"/>
+            <polygon points="88,96 104,84 102,108" fill="#2b2c2e"/>
+            <ellipse cx="56" cy="116" rx="8" ry="5.5" fill="#d29a52"/><circle cx="56" cy="116" r="3" fill="#111"/><circle cx="54" cy="114.5" r="1.2" fill="#fff"/>
+            <ellipse cx="86" cy="110" rx="8" ry="5.5" fill="#d29a52"/><circle cx="86" cy="110" r="3" fill="#111"/><circle cx="84" cy="108.5" r="1.2" fill="#fff"/>
+            <ellipse cx="44" cy="158" rx="14" ry="10" fill="#2b2c2e" transform="rotate(-25 44 158)"/>
+            <path d="M66,192 Q78,158 106,154" fill="none" stroke="#2b2c2e" stroke-width="11" stroke-linecap="round"/>
+          `;
+      }
+    }
+
+    function renderOmamoriVisual(item, width = 148, height = 212) {
+      if (item.imageUrl && item.imageUrl.trim() !== '') {
+        return `
+          <div class="omamori-photo-frame" style="width:${width}px; height:${height}px;">
+            <img src="${item.imageUrl}" alt="${item.name}" />
+          </div>
+        `;
+      }
+      return buildOmamoriSVG(item, width, height);
+    }
+
+    /* =====================================================================
+       畫面切換與測驗流程
+       ===================================================================== */
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz() {
+      currentStep = 0;
+      answers = {};
+      renderQuestion();
+      showScreen('screen-quiz');
+    }
+
+    function renderQuestion() {
+      const q = QUIZ_QUESTIONS[currentStep];
+      const pct = Math.round(((currentStep + 1) / QUIZ_QUESTIONS.length) * 100);
+      document.getElementById('quiz-step-text').textContent = `第 ${currentStep + 1} / ${QUIZ_QUESTIONS.length} 題`;
+      document.getElementById('quiz-percent-text').textContent = `${pct}%`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      document.getElementById('question-title').textContent = q.title;
+      document.getElementById('btn-prev').disabled = currentStep === 0;
+
+      const container = document.getElementById('options-container');
+      container.className = q.type === 'bead' ? 'options-grid bead-grid' : 'options-grid';
+      container.innerHTML = '';
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = q.type === 'bead' ? 'option-card bead-card' : 'option-card';
+        if (answers[q.id] === opt.value) btn.classList.add('selected');
+
+        if (q.type === 'bead') {
+          const sz = opt.colors.length > 2 ? 26 : 32;
+          const dots = opt.colors
+            .map((c) => `<span class="bead-dot-lg" style="background:${c}; width:${sz}px; height:${sz}px;"></span>`)
+            .join('');
+          btn.innerHTML = `
+            <div class="bead-swatch-group">${dots}</div>
+            <div>
+              <span class="opt-title">${opt.text}</span>
+              <span class="opt-sub">${opt.sub}</span>
+            </div>
+          `;
+        } else {
+          btn.innerHTML = `
+            <span class="opt-icon">${opt.icon}</span>
+            <div>
+              <span class="opt-title">${opt.text}</span>
+              <span class="opt-sub">${opt.sub}</span>
+            </div>
+          `;
+        }
+
+        btn.addEventListener('click', () => {
+          answers[q.id] = opt.value;
+          container.querySelectorAll('.option-card').forEach((c) => c.classList.remove('selected'));
+          btn.classList.add('selected');
+          setTimeout(() => {
+            if (currentStep < QUIZ_QUESTIONS.length - 1) {
+              currentStep++;
+              renderQuestion();
+            } else {
+              runRevealRitual();
+            }
+          }, 220);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function prevQuestion() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      }
+    }
+
+    function runRevealRitual() {
+      document.getElementById('loading-svg-charm').innerHTML = buildOmamoriSVG(OMAMORI_DATA[0], 118, 168);
+      showScreen('screen-loading');
+      setTimeout(() => showResult(), 1500);
+    }
+
+    /* 契合度分數計算 */
+    const POSE_MAP = {
+      'tabby-peek': 'peek',
+      'black-peek': 'peek',
+      'tabby-paw': 'paw',
+      'tabby-front': 'front',
+      'tuxedo-front': 'front',
+      'tuxedo-side': 'front',
+      'tabby-wink': 'wink',
+      'calico-tilt': 'tilt',
+      'tuxedo-tilt': 'tilt',
+      'orange-eye': 'tilt'
+    };
+
+    const BEAD_MAP = {
+      'tabby-peek': 'wood',
+      'tuxedo-side': 'wood',
+      'tabby-paw': 'pink',
+      'calico-tilt': 'pink',
+      'tabby-front': 'pink',
+      'orange-eye': 'yellow',
+      'tuxedo-front': 'yellow',
+      'tuxedo-tilt': 'orange',
+      'black-peek': 'orange',
+      'tabby-wink': 'brown'
+    };
+
+    function showResult() {
+      const scored = OMAMORI_DATA.map((item) => {
+        let score = 50;
+        const reasons = [];
+
+        if (answers.blessing === item.blessing) {
+          score += 24;
+          reasons.push(`與你渴望的「${item.blessing}」能量完美相符`);
+        }
+        if (answers.pose === POSE_MAP[item.id]) {
+          score += 12;
+          reasons.push('正是你最被融化的貓咪姿態與眼神');
+        }
+        if (
+          answers.coat === item.category ||
+          (answers.coat === '黑貓' && item.id === 'black-peek') ||
+          (answers.coat === '三花' && item.id === 'calico-tilt')
+        ) {
+          score += 8;
+          reasons.push('命中你偏好的貓咪毛色氣質');
+        }
+        if (answers.bead === BEAD_MAP[item.id]) {
+          score += 5;
+          reasons.push(`搭配你直覺選中的「${item.beadColorName}」`);
+        }
+
+        return { item, score: Math.min(99, score), reasons };
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      const top = scored[0];
+      const others = scored.slice(1, 3);
+      latestTopResult = top;
+
+      // 提供表單自動帶入
+      window.currentResult = {
+        name: top.item.name,
+        beadColor: top.item.beadColorName,
+        score: top.score
+      };
+
+      document.getElementById('result-match-pill').textContent = `✨ 命定契合度 ${top.score}%`;
+      document.getElementById('auto-summary-pill').innerHTML = `
+        <span><span class="bead-dot-sm" style="background:${top.item.beadHex}; vertical-align:middle; margin-right:4px;"></span>將自動帶入：<strong>${top.item.name}</strong></span>
+        <span>｜木珠：<strong>${top.item.beadColorName}</strong></span>
+        <span>｜契合度：<strong>${top.score}%</strong></span>
+      `;
+
+      const reasonText = top.reasons.length > 0
+        ? top.reasons.join('、') + '！'
+        : `這隻${top.item.name}能為當下的你帶來最平衡的「${top.item.blessing}」祝福。`;
+
+      document.getElementById('result-main-card').innerHTML = `
+        <div>${renderOmamoriVisual(top.item, 158, 224)}</div>
+        <div>
+          <span class="bead-label-row">
+            <span class="bead-dot-sm" style="background:${top.item.beadHex};"></span>
+            專屬木珠：${top.item.beadColorName} (${top.item.beadHex})
+          </span>
+        </div>
+        <h3 class="result-name">${top.item.name}</h3>
+        <div class="tags-row">
+          <span class="tag">${top.item.category}</span>
+          <span class="tag">祝福：${top.item.blessing}</span>
+          ${top.item.keywords.map((k) => `<span class="tag">#${k}</span>`).join('')}
+        </div>
+        <div class="info-box reason-box">
+          <span class="info-label">🔮 命定推薦理由</span>
+          ${reasonText}
+        </div>
+        <div class="info-box">
+          <span class="info-label">🐾 寓意解析</span>
+          ${top.item.desc}
+        </div>
+        <div class="info-box">
+          <span class="info-label">💛 適合人群</span>
+          ${top.item.suitableFor}
+        </div>
+      `;
+
+      const subGrid = document.getElementById('sub-rec-grid');
+      subGrid.innerHTML = '';
+      others.forEach((entry) => {
+        const card = document.createElement('div');
+        card.className = 'mini-rec-card';
+        card.innerHTML = `
+          <div>${renderOmamoriVisual(entry.item, 80, 114)}</div>
+          <div class="mini-rec-name">${entry.item.name}</div>
+          <div class="mini-rec-score">契合度 ${entry.score}%・${entry.item.beadColorName}</div>
+        `;
+        card.addEventListener('click', () => openDetailModal(entry.item));
+        subGrid.appendChild(card);
+      });
+
+      // 重置表單狀態文字
+      const statusEl = document.getElementById('form-status');
+      statusEl.textContent = '';
+      statusEl.className = 'form-status';
+
+      showScreen('screen-result');
+    }
+
+    /* =====================================================================
+       全系列圖鑑彈窗與分類篩選
+       ===================================================================== */
+    function openCatalogModal() {
+      renderCatalog('全部');
+      document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      openModal('catalog-modal');
+    }
+
+    function filterCatalog(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCatalog(cat);
+    }
+
+    function renderCatalog(cat) {
+      const grid = document.getElementById('catalog-grid');
+      grid.innerHTML = '';
+      const list = cat === '全部' ? OMAMORI_DATA : OMAMORI_DATA.filter((i) => i.category === cat);
+      list.forEach((item) => {
+        const el = document.createElement('div');
+        el.className = 'catalog-item';
+        el.innerHTML = `
+          ${renderOmamoriVisual(item, 86, 122)}
+          <div class="catalog-name">${item.name}</div>
+          <div class="catalog-meta">
+            <span class="bead-dot-sm" style="background:${item.beadHex}; width:10px; height:10px;"></span>
+            ${item.beadColorName}・${item.blessing}
+          </div>
+        `;
+        el.addEventListener('click', () => openDetailModal(item));
+        grid.appendChild(el);
+      });
+    }
+
+    function openDetailModal(item) {
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div style="margin-top:4px;">${renderOmamoriVisual(item, 138, 196)}</div>
+        <div>
+          <span class="bead-label-row">
+            <span class="bead-dot-sm" style="background:${item.beadHex};"></span>
+            專屬木珠：${item.beadColorName}
+          </span>
+        </div>
+        <h3 class="result-name" style="font-size:1.26rem;">${item.name}</h3>
+        <div class="tags-row">
+          <span class="tag">${item.category}</span>
+          <span class="tag">${item.blessing}</span>
+          ${item.keywords.map((k) => `<span class="tag">#${k}</span>`).join('')}
+        </div>
+        <div class="info-box">
+          <span class="info-label">🐾 寓意解析</span>
+          ${item.desc}
+        </div>
+        <div class="info-box">
+          <span class="info-label">💛 適合人群</span>
+          ${item.suitableFor}
+        </div>
+      `;
+      openModal('detail-modal');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    /* 一鍵複製分享結果 */
+    function copyResult() {
+      if (!latestTopResult) return;
+      const it = latestTopResult.item;
+      const text =
+        `🐾 我在「命定皮革貓御守占卜」抽到了：\n` +
+        `【${it.name}】\n` +
+        `✨ 契合度：${latestTopResult.score}%\n` +
+        `📿 專屬木珠：${it.beadColorName}\n` +
+        `💌 守護祝福：${it.blessing} — ${it.desc}`;
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('✅ 已複製我的占卜結果！');
+      } catch (err) {
+        showToast('複製失敗，請手動選取文字');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    /* =====================================================================
+       Google 試算表表單串接（text/plain 簡單請求避開 CORS Preflight）
+       ===================================================================== */
+    document.getElementById('omamori-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const btn = document.getElementById('submit-btn');
+      const statusEl = document.getElementById('form-status');
+
+      btn.disabled = true;
+      btn.textContent = '傳送中...';
+      statusEl.className = 'form-status loading';
+      statusEl.textContent = '⏳ 資料寫入 Google 試算表中，請稍候...';
+
+      const payload = {
+        name: document.getElementById('user-name').value.trim(),
+        contact: document.getElementById('user-contact').value.trim(),
+        omamoriName: window.currentResult?.name || '命定皮革貓御守',
+        beadColor: window.currentResult?.beadColor || '',
+        matchScore: window.currentResult?.score ? `${window.currentResult.score}%` : '',
+        note: document.getElementById('user-note').value.trim()
+      };
+
+      try {
+        const response = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          statusEl.className = 'form-status success';
+          statusEl.textContent = '✅ 已成功記錄！感謝你的填寫，我們會盡快與你聯繫。';
+          document.getElementById('omamori-form').reset();
+        } else {
+          statusEl.className = 'form-status error';
+          statusEl.textContent = '❌ 寫入失敗：' + (result.message || '未知錯誤');
+        }
+      } catch (err) {
+        statusEl.className = 'form-status error';
+        statusEl.textContent = '⚠️ 連線發生問題，請稍後再試或檢查網路連線。';
+        console.error('GAS 提交錯誤:', err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '送出並記錄到店家表單';
+      }
+    });
+
+    /* 初始化首頁晃動六角御守吊飾 */
+    document.getElementById('hero-svg-charm').innerHTML = buildOmamoriSVG(OMAMORI_DATA[0], 132, 188);
+  </script>
+</body>
+</html>
